@@ -268,7 +268,7 @@ def test_sanitize_keeps_a_newly_detected_box_exempt_from_keepout():
 
 
 def test_faint_linework_can_be_present_when_reported_coverage_is_zero(seal):
-    # FM-01: zero means no pixels below the configured threshold, not no content.
+    # Zero means no pixels below the configured threshold, not no content.
     from stamper.occupancy import disk_coverage
 
     with fitz.open() as doc:
@@ -287,7 +287,7 @@ def test_faint_linework_can_be_present_when_reported_coverage_is_zero(seal):
 
 
 def test_caption_extends_beyond_the_scored_seal_footprint(seal):
-    # FM-08: caption clearance requires output review; the disk score excludes it.
+    # Caption clearance requires output review; the disk score excludes it.
     with fitz.open() as doc:
         doc.new_page(width=300, height=300)
         p = Placement(0, 150, 150, 100, 'manual', 0, 300, 300)
