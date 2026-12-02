@@ -11,7 +11,9 @@ How the tool chooses a seal position, writes PDFs and checks its results.
 2. **Build occupancy.** [`stamper/occupancy.py`](../stamper/occupancy.py)
    rasterises a page to greyscale at 72 DPI by default and marks pixels darker
    than 180/255 as ink. `_integral_image` builds a zero-bordered, `uint32`
-   summed-area table in O(N) time and memory for N analysis pixels.
+   summed-area table in O(N) time and memory for N analysis pixels. Each page's
+   analysis is kept in a small, size-limited cache, so automatic placement and
+   manual review of a large drawing don't rasterise the same page twice.
 3. **Find a designated cell.**
    [`stamper/engineer_box.py`](../stamper/engineer_box.py) searches real PDF text
    for engineer-stamp labels, transforms coordinates into displayed orientation,
@@ -38,6 +40,7 @@ How the tool chooses a seal position, writes PDFs and checks its results.
    Rotation and non-zero page origins have separate coordinate transforms.
    Default output preserves existing page content without rasterising it;
    optional flattening is a separate export choice.
+
 ## Design decisions and trade-offs
 
 - A square approximates the circular footprint during search. It is conservative
@@ -56,6 +59,7 @@ How the tool chooses a seal position, writes PDFs and checks its results.
 See [`ASSUMPTIONS.md`](../ASSUMPTIONS.md) for the seal layout, caption and
 keep-out assumptions, and [`packaging/README.md`](../packaging/README.md) for the
 optional Windows distribution workflow.
+
 ## Results and evaluation
 
 Reported real-world use: stamping a drawing set went from 20 minutes to under
@@ -78,6 +82,7 @@ all pages in a ten-sheet set, and preserved image/vector/text content.
 [`tests/test_occupancy.py`](../tests/test_occupancy.py) compares the entire eligible
 grid minimum and clearance result against brute-force references. No general
 speed or accuracy guarantee is inferred from these fixtures.
+
 ## Limitations and known issues
 
 - Designated-cell detection requires extractable text and recognisable ruling
